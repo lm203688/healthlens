@@ -139,3 +139,6 @@ audit_verify_report.py
 # pytest 运行产物（CI 在运行时生成，不入库）
 pytest.out
 .pytest-report.xml
+
+# MemSearch 本地记忆索引（工具产物，不入库）
+.memsearch/
