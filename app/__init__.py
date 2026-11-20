@@ -348,6 +348,11 @@ def create_app() -> FastAPI:
     async def health_check():
         return {"status": "ok", "version": settings.APP_VERSION}
 
+    # 兼容别名：/api/v1/health → 复用 /health handler（修复对外 404）。
+    # 保留 /health 为主：Docker HEALTHCHECK 与 nginx `location /health` 均指向它；
+    # 别名仅为文档化 API 路径（/api/v1/health）兼容，避免外部方/SDK/合作方按文档调用 404。
+    app.add_api_route("/api/v1/health", health_check, methods=["GET"], name="health_v1")
+
     # 运行时版本端点：单一真源 = pyproject.toml [project].version。
     # 供 A2A agent-card 与外部 agent 发现实际运行版本；
     # version_resolved=False 表示版本源解析失败（不静默伪造版本）。
