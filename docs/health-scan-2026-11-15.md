@@ -1,6 +1,6 @@
 # HealthLens 健康度扫描报告 · 2026-11-15
 
-> 按《统一健康度扫描模板 v1》（`intel/_boards/健康度扫描模板-v1.md`）执行，固定 7 项。
+> 按《统一健康度扫描模板 v1》（中央库 `C:\Users\xing\Desktop\所有项目\科研资料库\健康度扫描模板-v1.md`）执行，固定 7 项。
 > 扫描方式：只读核对，未改动项目代码；工作区 `C:\Users\xing\Desktop\所有项目\5.healthlens`。
 
 ---
