@@ -81,3 +81,30 @@ RADEVAL 组织者之一 Ruochen Li（TUM CAMP，TUM 博士，导师 Prof. Nassir
 2. **本周**：申请 PhysioNet 访问 ReEvalMed 数据集
 3. **12-15 前**：确认两个 shared task 注册均已生效（可在页面上看到团队名）
 4. **2027-02-24 前**：准备 shared task 论文（MULTIREFEVAL 双语，可结合 HealthLens 的整合医学稳态轴框架做临床质量维度评估）
+
+---
+
+## 七、PhysioNet DUA 核验（2026-11-20 补充）
+
+**数据集落点（已核实）**
+- PhysioNet 页面：<https://physionet.org/content/reevalmed/1.0.0/>（slug 是 `reevalmed`，非 `re-evalmed`）
+- DOI（v1.0.0）：`10.13026/esap-z328`；最新版 DOI：`10.13026/mey2-h988`
+- 发布：2026-10-26；引用数 13；RRID SCR_007345；作者联系 `liruochen8@gmail.com`
+- 内容：400 条专家校验 GT–ME 对，源自 MIMIC-CXR v2.1.0 + ReXVal v1.0.0；3 类错误（omission/fabrication/inaccuracy）、12 个临床评估维度、5 级单调性子集
+
+**访问政策（已核实）**
+- 官方原文：**「Only credentialed users who sign the DUA can access the files.」**
+- 许可：PhysioNet Credentialed Health Data License 1.5.0；DUA：PhysioNet Credentialed Health Data Use Agreement 1.5.0
+- 必修培训：CITI「Data or Specimens Only Research」（13 模块）
+- DUA 核心义务：不得尝试识别个体/机构；不得披露身份；不得共享凭证；维护安全；发现标识符即报 `PHI-report@physionet.org`；仅限合法科学研究；已完训；申请时说明用途
+
+**⚠ 关键阻断（此前记录未含）**
+- 数据集页 Files 区显示 **「Data Not Available — Data is not available in your region due to legal or policy restrictions.」**
+- 父项目 MIMIC-CXR v2.1.0 同样被拦；但 Open Access 数据集（如 VitalDB-AnesLLM）**无此警示** → 该限制针对凭证/受限数据，非整个站点
+- 观察环境出口 IP 在中国浙江杭州。**此警示须用用户本人网络复验**：若同样出现，则即使签完 DUA，取数仍可能被区域政策阻断
+
+**可行替代路径（已核实）**
+- 评估代码 `ehr_metrics_run.zip`（1.16 MB）已免费开放于 <https://github.com/ruochenli99/ReEvalMed>，**不受 DUA 限制**，可先取代码复现基线
+- 数据集（400 对标注）仅在 PhysioNet，无 HF/GitHub 副本；如区域限制坐实，唯一出路是联系作者申请直发或使用非受限网络取数
+
+**待用户决定**：① 复验区域限制；② 若不受限 → 注册 PhysioNet 账号 + 完成 CITI 培训 + 签署 DUA；③ 若受限 → 联系作者 `liruochen8@gmail.com` 或转代码-only 路径。
