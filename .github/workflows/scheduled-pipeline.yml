@@ -93,10 +93,18 @@ jobs:
 
       # 【2026-09-12 新增】先构建 React SPA，产出 frontend/dist。
       # 缺失时 build_site.py 也会自己兜底安装+构建，这里是显式且更快的一条路径。
+      #
+      # 【v0.41.0】显式注入 VITE_API_BASE：client.js 读 import.meta.env.VITE_API_BASE，
+      # 未注入时兜底 '/api/v1'（相对路径），会被解析到 CF Pages 自身路由
+      # healthlens.cc/api/v1/*，未配置对应 Pages 路由 → 404 / HTML 报错
+      # （Unexpected token '<'）。所有 npm run build 路径都必须注入，
+      # 漏一处就有一条产物线 API base 为空。
       - name: 构建 React SPA（/app/ 入口）
         id: spabuild
         continue-on-error: true
         working-directory: frontend
+        env:
+          VITE_API_BASE: https://api.healthlens.cc/api/v1
         run: |
           npm ci --no-audit --no-fund || npm install --no-audit --no-fund
           npm run build

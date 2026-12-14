@@ -22,6 +22,7 @@
     - 构建失败必须非 0 退出（此前所有环节都是 fail-open）
 """
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -254,8 +255,16 @@ def build():
         return spa_dist.is_dir() and (spa_dist / "index.html").is_file()
 
     def _run_npm(cmd: str, timeout: int = 600):
+        # 【v0.41.0 修复 P1-3 · /app/ 白屏的第二条来源】
+        # build_site.py 自身的兜底 `npm run build` 也会重新打前端产物。
+        # client.js 读 import.meta.env.VITE_API_BASE，构建时未注入就退化成相对路径，
+        # 与 workflow 侧注入保持同一来源，避免兜底路径再次产出坏 bundle。
+        # 用 setdefault 显式传 env，而非 mutate os.environ：_run_npm 是闭包，可能被并发调用。
+        _env = os.environ.copy()
+        _env.setdefault("VITE_API_BASE", "https://api.healthlens.cc/api/v1")
         return subprocess.run(
             cmd, cwd=str(ROOT / "frontend"), shell=True,
+            env=_env,
             capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout,
         )
 
@@ -291,33 +300,37 @@ def build():
         _files = [f for f in (DIST / "app").rglob("*") if f.is_file()]
         _size = sum(f.stat().st_size for f in _files)
         log(f"  app/                  {len(_files)} 个文件 / {_size // 1024} KB（React SPA，入口 /app/）")
-        # ---------- 1c-ter. 根 / index.html 的 dev 模板修正 ----------
+        # ---------- 1c-ter. 根 / index.html → 跳转到 /app/ ----------
         # 背景：frontend/index.html 是 vite dev 模板（含 <script src="/src/main.jsx">），
         # build_site.py 步骤 [1/5] 会把它原样复制到 DIST/index.html 上线。生产环境
         # /src/main.jsx 无对应文件（vite 只在 dev 模式解析该路径），Cloudflare Pages
         # 会 SPA fallback 到 /app/index.html 但 URL 仍指向 /src/main.jsx，React 应用
-        # 完全起不来——根 / 变成一个"白屏 + 404 网络错误"的死角。
-        # 修复：SPA 构建完成后再回写 DIST/index.html，把 /src/main.jsx 替换为真实
-        # hashed bundle（/app/assets/index-XXXX.js）。这样 CF Pages 上：
-        #   /  → 命中真实 index.html → 加载 /app/assets/index-XXXX.js → React 起
-        #   /app/ → 走 SPA fallback → 加载同一份 bundle → React 起
-        # 两个入口共享同一份前端代码，v0.36.0 起 /app/ 独占 SPA 的分裂问题彻底消除。
+        # 完全起不来——根 / 变成一个"白屏 + 404 网络错误"的死角（rootLen=0）。
+        # 修复：把根 index.html 直接改写为跳转页，立即跳转到 /app/（React 入口，
+        # 已实测 rootLen=7022 正常）。这样访客落在 / 只会被带到 /app/，绝不白屏。
+        # 注意：只能在这里回写 DIST/index.html；若直接改 frontend/index.html 会把
+        # 跳转写进 vite dev 模板，导致 /app/index.html 也带跳转 → 死循环。
         root_idx = DIST / "index.html"
-        spa_assets = DIST / "app" / "assets"
-        if root_idx.is_file() and spa_assets.is_dir():
-            js_candidates = sorted(spa_assets.glob("index-*.js"))
-            if js_candidates:
-                bundle_name = js_candidates[-1].name
-                new_src = f"/app/assets/{bundle_name}"
-                old_txt = root_idx.read_text(encoding="utf-8")
-                new_txt = old_txt.replace('src="/src/main.jsx"', f'src="{new_src}"')
-                if new_txt != old_txt:
-                    root_idx.write_text(new_txt, encoding="utf-8")
-                    log(f"  根 index.html          /src/main.jsx -> {new_src}")
-                else:
-                    log(f"  [WARN] 根 index.html 未包含 /src/main.jsx（结构变更？跳过替换）")
-            else:
-                log(f"  [WARN] 未找到 /app/assets/index-*.js，根 index.html 无法修正")
+        if root_idx.is_file():
+            root_idx.write_text(
+                "<!DOCTYPE html>\n"
+                '<html lang="zh-CN">\n'
+                "<head>\n"
+                '<meta charset="UTF-8">\n'
+                '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
+                '<meta http-equiv="refresh" content="0; url=/app/">\n'
+                "<title>健康灵镜 HealthLens</title>\n"
+                "<script>window.location.replace('/app/');</script>\n"
+                "</head>\n"
+                "<body>\n"
+                '<p>正在跳转到 <a href="/app/">健康灵镜应用</a>…</p>\n'
+                "</body>\n"
+                "</html>\n",
+                encoding="utf-8",
+            )
+            log("  根 index.html          改写为跳转页（/ -> /app/，消除根路径白屏）")
+        else:
+            log("  [WARN] 根 index.html 缺失，无法写入跳转页")
     else:
         errors.append(
             f"React SPA 产物缺失且自动构建失败: {spa_dist}（/app/ 不可用；"

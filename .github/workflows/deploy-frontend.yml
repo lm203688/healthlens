@@ -29,9 +29,17 @@ jobs:
           node-version: '22'
 
       # 显式构建 SPA（后续 build_site.py 会直接复用 frontend/dist）。
+      #
+      # 【v0.41.0】显式注入 VITE_API_BASE：client.js 读 import.meta.env.VITE_API_BASE，
+      # 未注入时兜底 '/api/v1'（相对路径），会被解析到 CF Pages 自身路由
+      # healthlens.cc/api/v1/*，未配置对应 Pages 路由 → 404 / HTML 报错
+      # （Unexpected token '<'）。所有 npm run build 路径都必须注入，
+      # 漏一处就有一条产物线 API base 为空。
       - name: 安装前端依赖并构建 SPA
         id: spabuild
         working-directory: frontend
+        env:
+          VITE_API_BASE: https://api.healthlens.cc/api/v1
         run: |
           npm ci --no-audit --no-fund || npm install --no-audit --no-fund
           npm run build
