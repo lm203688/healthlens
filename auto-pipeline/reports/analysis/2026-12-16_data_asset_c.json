@@ -1,6 +1,6 @@
 {
   "report_id": "data_asset_c_20261216",
-  "generated_at": "2026-12-16T01:49:10.356551",
+  "generated_at": "2026-12-16T13:04:39.185642",
   "data_source": "real_api_probe",
   "sources": [
     {
@@ -21,7 +21,7 @@
     {
       "name": "ClinVar",
       "type": "variant",
-      "total_records": 4714721,
+      "total_records": 4718227,
       "last_sync": "2026-12-16",
       "status": "current"
     },
@@ -77,14 +77,14 @@
   ],
   "needs_sync": [],
   "value_estimate": {
-    "total_records": 1201925556,
+    "total_records": 1201929062,
     "avg_value_per_record": 0.002,
     "freshness_score": 0.5,
-    "estimated_value_cny": 1201925.56,
+    "estimated_value_cny": 1201929.06,
     "breakdown": {
       "KEGG": 0,
       "UniProt": 0,
-      "ClinVar": 4714721,
+      "ClinVar": 4718227,
       "dbSNP": 1197210835,
       "TCMKnowledge": 0,
       "UserData": 0
