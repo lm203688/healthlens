@@ -1,6 +1,6 @@
 {
   "report_id": "feedback_a_20261219",
-  "generated_at": "2026-12-19T13:45:48.377228",
+  "generated_at": "2026-12-19T18:00:11.233539",
   "data_source": "http_probe",
   "success_rate": 33.3,
   "feedback_count": 3,
@@ -30,7 +30,7 @@
       "metrics": {
         "core_pages_ok": 4,
         "core_pages_total": 4,
-        "avg_latency_ms": 86
+        "avg_latency_ms": 112
       },
       "performance": "above_average",
       "data_source": "http_probe"
