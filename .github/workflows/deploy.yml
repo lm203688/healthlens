@@ -69,20 +69,21 @@ jobs:
           script: |
             cd /opt/healthlens
             git pull origin main
-            export IMAGE_TAG=${{ steps.tag.outputs.TAG }}
-            docker compose -f docker-compose.yml -f docker-compose.prod.yml pull web worker
-            docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+             export IMAGE_TAG=${{ steps.tag.outputs.TAG }}
+             sudo docker compose -f docker-compose.yml -f docker-compose.prod.yml pull web worker
+            sudo docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
             echo "Waiting for health check..."
             for i in $(seq 1 30); do
               if curl -sf http://localhost/health > /dev/null; then
-                echo "Health check passed after ${i} attempts"
-                docker compose -f docker-compose.yml -f docker-compose.prod.yml exec -T web alembic upgrade head
+              echo "Health check passed after ${i} attempts"
+                sudo docker compose -f docker-compose.yml -f docker-compose.prod.yml exec -T web alembic upgrade head
                 echo "Deployment complete: ${{ steps.tag.outputs.TAG }}"
                 exit 0
               fi
               sleep 2
             done
-            echo "Health check failed after 60s, rolling back..."
-            docker compose -f docker-compose.yml -f docker-compose.prod.yml down
-            docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
-            exit 1
+             echo "Health check failed after 60s, rolling back..."
+             sudo docker compose -f docker-compose.yml -f docker-compose.prod.yml down
+            sudo docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+             exit 1
