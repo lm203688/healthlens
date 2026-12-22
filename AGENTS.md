@@ -102,3 +102,6 @@ Initialization, complete-index generation, Header generation, Entries generation
 Do not preload, guess, or reconstruct these specialized workflows. The relevant Guide, tool descriptions, model Prompt, and CLI help provide platform invocation, request format, batch limits, approval rules, index-format details, and recovery steps as needed.
 <!-- aoci:end -->
 - When pushing to remote main, if conventional git is blocked by the network (e.g., GFW), use the Git Data API (v3) in topological order; API-created commits have different SHAs than local, so map parent SHAs before pushing merge commits.
+- 构建/部署：`deploy-frontend.yml` 和 `scheduled-pipeline.yml` 的 `npm run build` 步骤必须注入 `VITE_API_BASE=https://api.healthlens.cc/api/v1`（前端 `client.js` 已支持，兜底 `/api/v1`）
+- 根路径 `/` 由 `build_site.py` 生成跳转页至 `/app/`；不要直接改 `frontend/index.html` 加跳转——那是 vite dev 模板，会污染 `/app/index.html` 造成跳转死循环
+- `_worker.js` 文件不存在，不要依赖它做 `/api` 代理；使用绝对 API 地址（如 `https://api.healthlens.cc/api/v1`）

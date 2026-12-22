@@ -486,5 +486,13 @@
     "comment": null,
     "corrected_text": null,
     "timestamp": 1793052975.060767
+  },
+  {
+    "user_id": "u1",
+    "case_id": "H_axis_001",
+    "action": "accept",
+    "comment": null,
+    "corrected_text": null,
+    "timestamp": 1796785150.2763762
   }
 ]

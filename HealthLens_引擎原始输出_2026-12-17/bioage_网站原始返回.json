@@ -1,0 +1,99 @@
+{
+  "success": true,
+  "data": {
+    "axis_key": "metabolic_inflammatory",
+    "axis_label": "代谢-炎症轴",
+    "chrono_age": 45,
+    "bio_age": 56.0,
+    "delta": 11.0,
+    "axis_score": 26.0,
+    "band": "代谢-炎症负荷显著，建议结合临床检查",
+    "not_clinical": true,
+    "method": "HealthLens 透明体检指标代理（非 DNAm PhenoAge）：代谢(血糖/HbA1c/腰围/血脂/血压/BMI)+炎症(hs-CRP) 加权启发式",
+    "markers": [
+      {
+        "key": "glucose",
+        "label": "空腹血糖",
+        "value": 5.29,
+        "unit": "mmol/L",
+        "status": "borderline",
+        "age_delta": 1.0,
+        "axis_penalty": 8,
+        "note": "偏高（空腹血糖受损临界）"
+      },
+      {
+        "key": "hba1c",
+        "label": "糖化血红蛋白",
+        "value": 5.9,
+        "unit": "%",
+        "status": "borderline",
+        "age_delta": 1.5,
+        "axis_penalty": 10,
+        "note": "糖尿病前期"
+      },
+      {
+        "key": "hs_crp",
+        "label": "高敏C反应蛋白",
+        "value": 0.45,
+        "unit": "mg/L",
+        "status": "normal",
+        "age_delta": 0.0,
+        "axis_penalty": 0.0,
+        "note": "低炎症负荷"
+      },
+      {
+        "key": "waist",
+        "label": "腰围",
+        "value": 90.0,
+        "unit": "cm",
+        "status": "normal",
+        "age_delta": 0.0,
+        "axis_penalty": 0.0,
+        "note": "腹型肥胖阈值内"
+      },
+      {
+        "key": "hdl",
+        "label": "高密度脂蛋白",
+        "value": 0.89,
+        "unit": "mmol/L",
+        "status": "borderline",
+        "age_delta": 1.0,
+        "axis_penalty": 8,
+        "note": "偏低"
+      },
+      {
+        "key": "trig",
+        "label": "甘油三酯",
+        "value": 3.45,
+        "unit": "mmol/L",
+        "status": "high",
+        "age_delta": 2.5,
+        "axis_penalty": 16,
+        "note": "升高"
+      },
+      {
+        "key": "sbp",
+        "label": "收缩压",
+        "value": 161.0,
+        "unit": "mmHg",
+        "status": "high",
+        "age_delta": 3.5,
+        "axis_penalty": 22,
+        "note": "高血压区间"
+      },
+      {
+        "key": "bmi",
+        "label": "体质指数",
+        "value": 28.76,
+        "unit": "kg/m²",
+        "status": "borderline",
+        "age_delta": 1.5,
+        "axis_penalty": 10,
+        "note": "超重或偏瘦"
+      }
+    ]
+  },
+  "meta": {
+    "disclaimer": "以上为稳态健康管理信息，不构成医学诊断或治疗建议。"
+  }
+}

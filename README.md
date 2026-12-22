@@ -19,7 +19,7 @@
 - **核心交付物**：`non_pharma_engine.py`（三档精度 basic/standard/advanced，每档可用）+ `prs_framework.py`（风险≠诊断，AUC 0.6–0.7，gate 前置）
 - **真实数据验证第一优先**：全部 in-silico 合成数据（诚实标注），真实人群数据验证为第一优先战略目标，依赖合规评估（医疗器械分类 + 基因数据合规路径前置 gate）
 
-- 2048 个测试函数（107 测试文件，实测 `def test_` 计数），定位重构核心 29 passed
+- 2087 个测试（107 测试文件，实测 `pytest --collect-only tests/`），定位重构核心 29 passed
 - 完整 RBAC 权限 + 安全加固 + 生产就绪
 - 中医古籍书目库：701 部已入库（488 部标注作者与朝代，按本草/方剂/医经/针灸等 9 类索引）
 - 四角色 Agent 团队（Planner/Executor/Critic/Referee）+ 融合安全管线 + 红队评测 + 偏见判定 + 审计闭环
@@ -95,7 +95,7 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env.
 5. **中药配送** — 订单管理 + 状态机
 
 ### 中医古籍知识库 (v0.8.2 新增)
-- **食疗推荐** — 基于《食疗本草》《食疗方》的 15 个经典食疗方
+- **食疗推荐** — 基于《食疗本草》《食疗方》的 16 个经典食疗方
 - **非药物治疗** — 穴位按压/推拿/八段锦/起居调养/四季饮食
 - **综合调理方案** — 体质分析 + 食疗 + 非药物 + 膳食指南
 - **古籍书目库** — 701 部中医古籍分类索引（书名/作者/朝代/年份/类目，均取自语料原始标注）
@@ -183,13 +183,13 @@ pytest healthlens_agent/tests -v
 
 ## 前端（frontend/）
 
-Vite + React 构建的单页应用，接入后端 75+ API 端点。
+Vite + React 构建的单页应用，接入后端 305 个 API 端点。
 
 | 页面 | 路由 | 功能 |
 |------|------|------|
 | 仪表盘 | `/` | 总览/弱项轴/融合评分/慢病风险 |
 | 健康评估 | `/assess` | 症状输入 + 基因弱项 → 融合引擎 → 个性化建议 |
-| 中医体质 | `/tcm` | 8 题问卷 → 体质分析 + 建议 |
+| 中医体质 | `/tcm` | 10 题问卷 → 体质分析 + 建议 |
 | 健康报告 | `/reports` | 报告数据展示 |
 | 知识库 | `/knowledge` | 全文检索/食疗方/非药物疗法 |
 | AI 对话 | `/agent` | 四角色 Agent 团队对话界面 |
@@ -256,7 +256,7 @@ python -m healthlens_agent mcp    # 启动 MCP Server（JSON-RPC 模式）
 
 ## 数据连接器
 
-5 个外部数据源连接器（Apple Health / 华为健康 / 小米运动健康 / Withings / 医院 LIS），
+9 个外部数据源连接器（Apple Health / 华为健康 / 小米运动健康 / Withings / 医院 LIS / Google Health / Open Wearables / Edge Gateway / Pulse Gateway），
 统一抽象在 `app/connectors/`，通过 `app/api/connectors_public.py` 暴露。
 所有同步输出经过 `app/core/desensitize.py` 脱敏网关（mask/pseudonymize/anonymize 三级）。
 
@@ -290,7 +290,7 @@ USE_LLM=1 HEALTHLENS_LLM_MODEL=qwen3.8 python -m healthlens_agent pipeline
 
 ## CI
 
-`.github/workflows/ci.yml` 包含 4 个 job：
+`.github/workflows/ci.yml` 包含 7 个 job：
 
 | Job | 内容 |
 |-----|------|
@@ -298,6 +298,9 @@ USE_LLM=1 HEALTHLENS_LLM_MODEL=qwen3.8 python -m healthlens_agent pipeline
 | `docker-build` | Docker 镜像构建 |
 | `agent-lib-test` | ruff + pytest healthlens_agent/（无 FastAPI 依赖） |
 | `skills-test` | 3 个 Seed Skill 的 test.py |
+| `windows-subprocess-test` | Windows 子进程边界测试 |
+| `heavy-lib-test` | dowhy / flwr / science 重依赖库真实执行测试 |
+| `frontend-test` | Vite + React 前端构建与测试 |
 
 ## 安全特性
 
@@ -310,7 +313,7 @@ USE_LLM=1 HEALTHLENS_LLM_MODEL=qwen3.8 python -m healthlens_agent pipeline
 - **请求 ID 追踪** — X-Request-ID 全链路追踪
 - **全局异常处理** — 统一 500 响应格式，生产环境隐藏堆栈
 - **Prometheus 监控** — /metrics 端点暴露请求指标
-- **数据库索引** — 15 个索引优化高频查询
+- **数据库索引** — 18 个索引优化高频查询
 
 ## 监控
 

@@ -1247,61 +1247,6 @@
       "enrichment_note": "RUSH3D-HR 介观共聚焦显微镜活体成像；首次可视化电针抗炎的中性粒细胞群聚事件（群聚频率炎症态~10×，电针后↓>5×）。"
     },
     {
-      "id": "CASE-024",
-      "intervention": "运动诱导外泌体释放（肌肉-脂肪串扰）",
-      "tcm_concept": "导引 / 气血流通（动则气血周流，外达四肢百骸）",
-      "axes": [
-        "B"
-      ],
-      "mechanism": "运动→骨骼肌/脂肪组织释放外泌体(exosome)，携带miRNA(miR-133a/miR-206/miR-126)→调节远端组织代谢、血管新生、抗炎",
-      "population": "健康成人（人体运动干预研究）",
-      "design": "人体运动干预（acute + chronic）",
-      "primary_outcomes": [
-        {
-          "marker": "循环外泌体浓度",
-          "change": "↑2-3×（急性运动后30-60min达峰）"
-        },
-        {
-          "marker": "外泌体miR-133a（肌肉源）",
-          "change": "↑"
-        },
-        {
-          "marker": "外泌体miR-126（内皮源）",
-          "change": "↑"
-        }
-      ],
-      "effect_size": "循环外泌体浓度上调2-3倍（中-强效应）",
-      "evidence_level": "L2",
-      "gene_pathway": [
-        "Exosome_biogenesis",
-        "miRNA_signaling",
-        "PGC1A_signaling"
-      ],
-      "gene_link": "I轴(外泌体-细胞通讯)弱项→运动为首选非用药干预；运动不仅激活线粒体(B轴)，还通过外泌体放大修复信号(I轴)",
-      "source": {
-        "journal": "Exosome / Sports Medicine",
-        "year": "2024",
-        "doi": "运动外泌体综述（投稿前需全文复核）"
-      },
-      "fusion_note": "把'导引/气血流通'机制化为外泌体胞间信号传导——运动的收益不局限于局部，而是通过外泌体实现全身性细胞间通讯。I轴核心证据。",
-      "notes": "I/J axis residue removed 2026-10-10 (canonical=八轴 A-H)",
-      "citation_status": "unverified_no_publication",
-      "doi_verified": false,
-      "doi": null,
-      "disclaimer": "Effect size synthesized from internal model, not directly citable to a single publication.",
-      "search_keywords": [
-        "运动诱导外泌体释放（肌肉-脂肪串扰）",
-        "导引 / 气血流通（动则气血周流，外达四肢百骸）",
-        "运动→骨骼肌/脂肪组织释放外泌体(exosome)，携带miRNA(miR-133a/miR-206/miR-126)→调节远端组织代谢、血管新生、抗炎",
-        "循环外泌体浓度",
-        "外泌体miR-133a（肌肉源）",
-        "外泌体miR-126（内皮源）",
-        "Exosome_biogenesis",
-        "miRNA_signaling"
-      ],
-      "doi_candidate_note": "运动外泌体综述（投稿前需全文复核）"
-    },
-    {
       "id": "CASE-025",
       "intervention": "间歇性断食调节外泌体miRNA谱",
       "tcm_concept": "辟谷 / 气化重启（断食激活全身修复信号）",
@@ -3238,6 +3183,61 @@
       "citation_status": "synthetic_validation",
       "doi_verified": false,
       "disclaimer": "此条目为按低分轴自动生成的验证夹具，非文献案例；effect_size 由内部模型合成，不直接可引用至单一出版物。"
+    },
+    {
+      "id": "CASE-027",
+      "intervention": "运动诱导外泌体释放（肌肉-脂肪串扰）",
+      "tcm_concept": "导引 / 气血流通（动则气血周流，外达四肢百骸）",
+      "axes": [
+        "B"
+      ],
+      "mechanism": "运动→骨骼肌/脂肪组织释放外泌体(exosome)，携带miRNA(miR-133a/miR-206/miR-126)→调节远端组织代谢、血管新生、抗炎",
+      "population": "健康成人（人体运动干预研究）",
+      "design": "人体运动干预（acute + chronic）",
+      "primary_outcomes": [
+        {
+          "marker": "循环外泌体浓度",
+          "change": "↑2-3×（急性运动后30-60min达峰）"
+        },
+        {
+          "marker": "外泌体miR-133a（肌肉源）",
+          "change": "↑"
+        },
+        {
+          "marker": "外泌体miR-126（内皮源）",
+          "change": "↑"
+        }
+      ],
+      "effect_size": "循环外泌体浓度上调2-3倍（中-强效应）",
+      "evidence_level": "L2",
+      "gene_pathway": [
+        "Exosome_biogenesis",
+        "miRNA_signaling",
+        "PGC1A_signaling"
+      ],
+      "gene_link": "I轴(外泌体-细胞通讯)弱项→运动为首选非用药干预；运动不仅激活线粒体(B轴)，还通过外泌体放大修复信号(I轴)",
+      "source": {
+        "journal": "Exosome / Sports Medicine",
+        "year": "2024",
+        "doi": "运动外泌体综述（投稿前需全文复核）"
+      },
+      "fusion_note": "把'导引/气血流通'机制化为外泌体胞间信号传导——运动的收益不局限于局部，而是通过外泌体实现全身性细胞间通讯。I轴核心证据。",
+      "notes": "I/J axis residue removed 2026-10-10 (canonical=八轴 A-H)",
+      "citation_status": "unverified_no_publication",
+      "doi_verified": false,
+      "doi": null,
+      "disclaimer": "Effect size synthesized from internal model, not directly citable to a single publication.",
+      "search_keywords": [
+        "运动诱导外泌体释放（肌肉-脂肪串扰）",
+        "导引 / 气血流通（动则气血周流，外达四肢百骸）",
+        "运动→骨骼肌/脂肪组织释放外泌体(exosome)，携带miRNA(miR-133a/miR-206/miR-126)→调节远端组织代谢、血管新生、抗炎",
+        "循环外泌体浓度",
+        "外泌体miR-133a（肌肉源）",
+        "外泌体miR-126（内皮源）",
+        "Exosome_biogenesis",
+        "miRNA_signaling"
+      ],
+      "doi_candidate_note": "运动外泌体综述（投稿前需全文复核）"
     }
   ],
   "version": "1.3",

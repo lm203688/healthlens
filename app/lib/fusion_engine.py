@@ -686,9 +686,23 @@ def recommend(profile: UserProfile, cases: list[dict] | None = None,
             r["gene_relevance_display"] = r.get("gene_relevance", "")
 
     # 证据链可视化：把每条推荐挂上完整证据来源（来源/机制/设计/人群/结局/等级）
-    case_by_id = {c.get("id"): c for c in cases}
+    case_by_id = {c.get("id", c.get("case_id")): c for c in cases}
     for r in rec_dicts:
         r["evidence_detail"] = evidence_detail(case_by_id.get(r.get("case_id")))
+        # A1 证据等级单一权威来源：正文 evidence_detail 跟随顶层 evidence_level，
+        # 消除同一推荐"顶层等级 vs 正文等级"自相矛盾（如顶层 L3 / 正文 L1）。
+        _ed = r.get("evidence_detail")
+        if isinstance(_ed, dict) and isinstance(r.get("evidence_level"), str):
+            _ed["evidence_level"] = r["evidence_level"]
+        # A3 证据可追溯性：DOI 缺失或未验证 → 标记"证据待复核"（供 UI 标注）。
+        _cid = r.get("case_id")
+        _cc = case_by_id.get(_cid)
+        if isinstance(_cc, dict):
+            _doi = _cc.get("doi")
+            _ver = _cc.get("doi_verified", False)
+            r["evidence_review_pending"] = bool(not _doi or not _ver)
+        else:
+            r["evidence_review_pending"] = False
 
     # LLM 增强（USE_LLM=1 时启用，失败静默回退）
     user_context = "; ".join((profile.pathway_scores or {}).keys())
