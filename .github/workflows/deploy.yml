@@ -47,6 +47,10 @@ jobs:
     name: Deploy to ECS
     runs-on: ubuntu-latest
     needs: build-and-push
+    # build-and-push 依赖 env.REGISTRY（当前为空占位符）而必然失败；
+    # 但本 job 是 SSH 到 ECS 执行 git pull + docker compose up（本地 build），
+    # 并不消费推送的镜像，故其失败不应阻断 ECS 部署。
+    if: always()
 
     steps:
       - name: Checkout
