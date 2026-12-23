@@ -1,6 +1,6 @@
 {
   "report_id": "ops_f_20261223",
-  "generated_at": "2026-12-23T08:11:35.304819",
+  "generated_at": "2026-12-23T16:58:36.387233",
   "overall_status": "healthy",
   "endpoint_checks": [
     {
@@ -15,21 +15,21 @@
       "url": "https://healthlens.cc/robots.txt",
       "status": "ok",
       "http_code": 200,
-      "latency_ms": 102
+      "latency_ms": 158
     },
     {
       "name": "Sitemap",
       "url": "https://healthlens.cc/sitemap.xml",
       "status": "ok",
       "http_code": 200,
-      "latency_ms": 127
+      "latency_ms": 171
     },
     {
       "name": "SEO内容",
       "url": "https://healthlens.cc/llms.txt",
       "status": "ok",
       "http_code": 200,
-      "latency_ms": 128
+      "latency_ms": 206
     }
   ],
   "server_reachable": false,
