@@ -68,51 +68,51 @@
     },
     "feedback_a": {
       "status": "completed",
-      "started_at": "2026-12-30T18:57:01.863326",
-      "completed_at": "2026-12-30T18:57:02.231871",
-      "output_file": "reports/analysis/2026-12-30_feedback_a.json",
+      "started_at": "2026-12-31T00:49:10.512771",
+      "completed_at": "2026-12-31T00:49:10.967842",
+      "output_file": "reports/analysis/2026-12-31_feedback_a.json",
       "items_processed": 3,
       "error": null
     },
     "user_conversion_b": {
       "status": "completed",
-      "started_at": "2026-12-30T18:57:02.260036",
-      "completed_at": "2026-12-30T18:57:02.263318",
-      "output_file": "reports/analysis/2026-12-30_conversion_b.json",
+      "started_at": "2026-12-31T00:49:11.003317",
+      "completed_at": "2026-12-31T00:49:11.007229",
+      "output_file": "reports/analysis/2026-12-31_conversion_b.json",
       "items_processed": 0,
       "error": null
     },
     "data_asset_c": {
       "status": "completed",
-      "started_at": "2026-12-30T18:57:02.303973",
-      "completed_at": "2026-12-30T18:57:04.539562",
-      "output_file": "reports/analysis/2026-12-30_data_asset_c.json",
+      "started_at": "2026-12-31T00:49:11.058253",
+      "completed_at": "2026-12-31T00:49:13.443317",
+      "output_file": "reports/analysis/2026-12-31_data_asset_c.json",
       "items_processed": 6,
       "error": null,
       "quality_issues": 4
     },
     "promotion_d": {
       "status": "completed",
-      "started_at": "2026-12-30T18:57:04.586618",
-      "completed_at": "2026-12-30T18:57:04.995158",
-      "output_file": "reports/analysis/2026-12-30_promotion_d.json",
+      "started_at": "2026-12-31T00:49:13.501225",
+      "completed_at": "2026-12-31T00:49:13.981085",
+      "output_file": "reports/analysis/2026-12-31_promotion_d.json",
       "items_processed": 5,
       "error": null
     },
     "finance_e": {
       "status": "completed",
-      "started_at": "2026-12-30T18:57:05.505323",
-      "completed_at": "2026-12-30T18:57:05.508832",
-      "output_file": "reports/analysis/2026-12-30_finance_e.json",
+      "started_at": "2026-12-31T00:49:14.358294",
+      "completed_at": "2026-12-31T00:49:14.362970",
+      "output_file": "reports/analysis/2026-12-31_finance_e.json",
       "items_processed": 1,
       "error": null,
       "alerts": 1
     },
     "ops_health_f": {
       "status": "completed",
-      "started_at": "2026-12-30T18:57:05.561434",
-      "completed_at": "2026-12-30T18:57:07.478281",
-      "output_file": "reports/analysis/2026-12-30_ops_health_f.json",
+      "started_at": "2026-12-31T00:49:14.429454",
+      "completed_at": "2026-12-31T00:49:16.735049",
+      "output_file": "reports/analysis/2026-12-31_ops_health_f.json",
       "items_processed": 4,
       "error": null
     }
@@ -860,7 +860,7 @@
   ],
   "feedback_metrics": {
     "ops_health": {
-      "checked_at": "2026-12-30T18:57:07.476584",
+      "checked_at": "2026-12-31T00:49:16.733160",
       "overall": "healthy",
       "endpoints_ok": 4,
       "endpoints_error": 0,
@@ -870,7 +870,7 @@
       "medical_terms_found": 0
     },
     "content_pipeline": {
-      "checked_at": "2026-12-30T18:57:02.229754",
+      "checked_at": "2026-12-31T00:49:10.965021",
       "data_source": "http_probe",
       "total_deployed": 2,
       "success_rate": 33.3,
@@ -894,7 +894,7 @@
       }
     },
     "user_conversion": {
-      "checked_at": "2026-12-30T18:57:02.261719",
+      "checked_at": "2026-12-31T00:49:11.005457",
       "data_source": "mock_zero",
       "weekly_active_rate": 0.0,
       "d7_retention": 0,
@@ -903,7 +903,7 @@
       "plan_effectiveness": 0
     },
     "data_asset": {
-      "checked_at": "2026-12-30T18:57:04.537878",
+      "checked_at": "2026-12-31T00:49:13.441171",
       "total_records": 1201933198,
       "quality_issues": 4,
       "estimated_value": 1201933.2,
@@ -911,7 +911,7 @@
       "data_source": "real_api_probe"
     },
     "promotion": {
-      "checked_at": "2026-12-30T18:57:04.993321",
+      "checked_at": "2026-12-31T00:49:13.978841",
       "data_source": "mixed",
       "seo_data_source": "http_probe",
       "total_visits": 0,
@@ -920,7 +920,7 @@
       "channel_actions": 0
     },
     "finance": {
-      "checked_at": "2026-12-30T18:57:05.507309",
+      "checked_at": "2026-12-31T00:49:14.361070",
       "weekly_profit": -77.5,
       "monthly_profit_est": -333.25,
       "unit_economics": "negative",
@@ -994,13 +994,6 @@
     }
   ],
   "run_history": [
-    {
-      "run_id": "run_20261213_014411",
-      "started_at": "2026-12-13T01:44:11.476746",
-      "finished_at": "2026-12-13T01:44:17.639948",
-      "verdict": "SUCCESS",
-      "failed_count": 0
-    },
     {
       "run_id": "run_20261213_152206",
       "started_at": "2026-12-13T15:22:06.786771",
@@ -1411,6 +1404,13 @@
       "run_id": "run_20261230_185701",
       "started_at": "2026-12-30T18:57:01.289727",
       "finished_at": "2026-12-30T18:57:07.513809",
+      "verdict": "SUCCESS",
+      "failed_count": 0
+    },
+    {
+      "run_id": "run_20261231_004909",
+      "started_at": "2026-12-31T00:49:09.824389",
+      "finished_at": "2026-12-31T00:49:16.777519",
       "verdict": "SUCCESS",
       "failed_count": 0
     }
